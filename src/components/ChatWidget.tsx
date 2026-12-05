@@ -231,7 +231,7 @@ export function ChatWidget() {
   return (
     <div className="chat-widget">
       {present && (
-        <section aria-hidden={!open} ref={panel} tabIndex={-1} className={`chat-panel ${error && !initialized ? 'is-offline' : ''}`} role="dialog" aria-label="Ask about Awais's work" onKeyDown={(event) => { if (event.key === 'Escape') close() }}>
+        <section aria-hidden={!open} ref={panel} tabIndex={-1} className={`chat-panel ${error && !initialized ? 'is-offline' : ''}`} role="dialog" aria-label="Ask about Muhammad Awais Abdullah's work" onKeyDown={(event) => { if (event.key === 'Escape') close() }}>
           <header className="chat-header">
             <button className="work-btn work-btn-ghost chat-icon" onClick={close} aria-label="Close chat" title="Close chat"><ChevronLeft size={18} aria-hidden="true"/></button>
             <div className="chat-header-title"><h2>{chatId ? chats.find(chat => chat.id === chatId)?.title || 'Conversation' : 'New chat'}</h2><p>Awais’s assistant</p></div>

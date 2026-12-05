@@ -59,7 +59,7 @@ export function About(){
   return()=>media.revert()
  },[])
  return <section ref={section} id="about" className="experience-section panel" aria-labelledby="experience-heading"><header className="display-heading left-heading"><span className="section-watermark" aria-hidden="true">EXPERIENCE</span><h2 id="experience-heading">/EXPERIENCE</h2><p>Freelance since 2025</p></header>
-  <div className="experience-intro"><p>I’m Muhammad Awais Abdullah, an AI engineer and full-stack developer studying Computer Science at NUST. I build software around real workflows, from recruitment and freight operations to websites and document search.</p><a href="#tech">Explore my toolkit <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+  <div className="experience-intro"><div className="experience-bio"><p>I’m Muhammad Awais Abdullah, an AI engineer and full-stack developer studying Computer Science at NUST in Islamabad. Since 2025 I’ve worked independently with businesses on recruitment software, freight operations, corporate websites and document search.</p><p>My approach is practical: understand the workflow, remove the manual steps and build software the team can keep using. I work across the interface, the API, the database and the AI layer, with readable code and a clear handover.</p></div><a href="#tech">Explore my toolkit <ArrowUpRight size={16} aria-hidden="true"/></a></div>
   <div className="experience-list">{experience.map(item=><a key={item.title} className="experience-row" href={item.href} target="_blank" rel="noreferrer"><div><h3>{item.title}</h3><p>{item.role}</p></div><span>{item.meta}</span>{item.image && <div className="experience-preview" aria-hidden="true"><img src={item.image} alt="" loading="lazy"/></div>}</a>)}</div>
  </section>
 }

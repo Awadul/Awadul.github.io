@@ -3,7 +3,8 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/scroll-experience.css'
 gsap.registerPlugin(ScrollTrigger)
-const sections=['hero','projects','services','about','tech','contact']
+const sections=['hero','projects','services','case-studies','about','tech','faq','contact']
+const navSection:Record<string,string>={'case-studies':'services',faq:'contact'}
 export function ScrollExperience(){
  const progress=useRef<HTMLDivElement>(null)
  const [active,setActive]=useState('hero')
@@ -12,7 +13,7 @@ export function ScrollExperience(){
   const media=gsap.matchMedia()
   const context=gsap.context(()=>{
    gsap.fromTo(progress.current,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}})
-   sections.forEach((id,index)=>ScrollTrigger.create({trigger:`#${id}`,start:'top 35%',endTrigger:index<sections.length-1?`#${sections[index+1]}`:undefined,end:index<sections.length-1?'top 35%':'bottom top',onToggle:self=>{if(self.isActive)setActive(id)}}))
+   sections.forEach((id,index)=>ScrollTrigger.create({trigger:`#${id}`,start:'top 35%',endTrigger:index<sections.length-1?`#${sections[index+1]}`:undefined,end:index<sections.length-1?'top 35%':'bottom top',onToggle:self=>{if(self.isActive)setActive(navSection[id]??id)}}))
    media.add('(prefers-reduced-motion: no-preference)',()=>{
     // Overscan keeps the cloud photograph covering the viewport at both extremes.
     // One scroll-linked transform owns the background; the mesh remains a nearer plane.
@@ -76,7 +77,7 @@ export function ScrollExperience(){
   const images=Array.from(document.querySelectorAll('main img'))
   images.forEach(image=>image.addEventListener('load',refresh))
   document.fonts.ready.then(refresh);refresh()
-  const hosts=document.querySelectorAll('.services-list,.project-gallery')
+  const hosts=document.querySelectorAll('.services-list,.project-gallery,.faq-list')
   // Accordion and filter layout changes can span many frames; refresh once settled.
   let resizeRefresh=0
   const observer=new ResizeObserver(()=>{

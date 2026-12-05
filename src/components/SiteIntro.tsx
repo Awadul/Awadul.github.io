@@ -51,7 +51,7 @@ export function SiteIntro({ onComplete }: { onComplete: () => void }) {
    document.body.style.overflow = previousOverflow
   }
  }, [onComplete])
- return <section ref={root} className="site-intro" aria-label="Welcome to Awais’s portfolio">
+ return <section ref={root} className="site-intro" aria-label="Welcome to Muhammad Awais Abdullah’s portfolio">
   <p className="sr-only">Need a digital solution? Automate the boring stuff? Build your online presence? Ready to go ten times further? The portfolio opens after this introduction. You can skip it now.</p>
   <div className="intro-stage" aria-hidden="true">{questions.map(([first, second]) =>
    <div className="intro-beat" key={second}>

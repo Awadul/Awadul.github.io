@@ -5,8 +5,10 @@ import { Navigation } from './components/Navigation'
 import { Hero } from './components/Hero'
 import { ProjectCarousel } from './components/ProjectCarousel'
 import { Services } from './components/Services'
+import { CaseStudies } from './components/CaseStudies'
 import { About } from './components/About'
 import { TechStack } from './components/TechStack'
+import { Faq } from './components/Faq'
 import { Contact } from './components/Contact'
 import { ChatWidget } from './components/ChatWidget'
 import { OwnerInbox } from './components/OwnerInbox'
@@ -46,8 +48,10 @@ export default function App() {
    <div id="hero" className="hero-shell"><Navigation/><Hero/></div>
    <ProjectCarousel/>
    <Services/>
+   <CaseStudies/>
    <About/>
    <TechStack/>
+   <Faq/>
    <Contact/>
   </main>
   {!intro && <ScrollExperience/>}

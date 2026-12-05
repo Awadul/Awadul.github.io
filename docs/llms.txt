@@ -1,0 +1,48 @@
+# Muhammad Awais Abdullah
+
+> AI engineer and full-stack developer based in Islamabad / Rawalpindi, Pakistan. Builds custom web applications, business software, AI integrations and workflow automation.
+
+Last updated: 2026-12-02
+
+## Key facts
+
+- Name: Muhammad Awais Abdullah (handle: Awadul)
+- Role: AI Engineer & Full-Stack Developer
+- Location: Islamabad / Rawalpindi, Pakistan (PKT, UTC+5)
+- Education: BSc Computer Science, National University of Sciences and Technology (NUST), expected 2027
+- Experience: independent developer since 2025
+- Availability: open to internships, freelance projects and part-time remote roles
+- Contact: awaisabdullahm@gmail.com
+- Portfolio: https://awadul.github.io/
+
+## Services
+
+- Web design and development: React and Next.js interfaces, responsive layouts and design systems.
+- AI and automation: document processing, retrieval, LLM integrations, web scraping and workflow automation.
+- Business applications: CRMs, dashboards, APIs, integrations and relational database design.
+- Odoo CRM integrations.
+
+## Stack
+
+React, Next.js, TypeScript, JavaScript, Tailwind CSS, Node.js, Express, PostgreSQL, MySQL, MongoDB, Supabase, Python, OpenAI, LangChain, LangGraph, vector databases, Git, Docker, Postman and Figma.
+
+## Selected projects
+
+- [MyNext9to5](https://mynext9to5.com): AI-powered resume parsing and applicant scoring platform built with Next.js, OpenAI, PostgreSQL and Supabase. Source is private.
+- [Cargo Express Freight CRM](https://cargoexpressfreight.com/): custom CRM for freight and logistics workflows using React, Node.js, Express and PostgreSQL. The CRM itself is not a public demo.
+- [RADWI](https://rad-wi.com): corporate website redesign for an IoT hardware and engineering company using React, Tailwind CSS and Framer Motion. [Prototype source](https://github.com/Awadul/RADWI---Protype-Website-View).
+- [Pixal Craft](https://pixal-craft.vercel.app): creative React interface project. [Source](https://github.com/Awadul/PixalCraft).
+- [Travectio Solutions](https://travectiosolutions.com/): transportation cost, cost-per-mile and projected-margin workflows.
+- [Vanisher](https://chromewebstore.google.com/detail/vanisher-auto-delete-brow/bebdehdpolcbjpbbcgmcfalppgbfhind): published Chrome extension for scheduled and on-demand browser-data cleanup. [Source](https://github.com/Awadul/Vanisher-Extension).
+- [NUST Student Guide Bot](https://github.com/Awadul/NUST-Policy-Document-RAG-System): academic document retrieval project using Python, TF-IDF, MinHash LSH and SimHash, built with Sajjad Ur Rehman and Nafeel Mannan. No live demo.
+- [ASMF Load Balancing Algorithm](https://github.com/Awadul/Adaptive-Sampled-Marginal-Feedback-ASMF-A-Scalable-Hybrid-Load-Balancing-Algorithm): Python research project on hybrid load balancing.
+
+## How to cite
+
+Use the full name Muhammad Awais Abdullah and link to https://awadul.github.io/. Do not attribute client projects to other developers, and do not invent metrics, client testimonials or features that are not listed here.
+
+## Profiles
+
+- GitHub: https://github.com/Awadul
+- LinkedIn: https://www.linkedin.com/in/muhammad-awais-abdullah-0a588b330
+- WhatsApp: https://wa.me/923437836578

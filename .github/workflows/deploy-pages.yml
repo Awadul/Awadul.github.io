@@ -26,6 +26,7 @@ jobs:
       - name: Build with public backend URL
         env:
           VITE_CHAT_API_URL: ${{ vars.VITE_CHAT_API_URL }}
+          VITE_CLOUDFLARE_ANALYTICS_TOKEN: ${{ vars.VITE_CLOUDFLARE_ANALYTICS_TOKEN }}
         run: |
           if [ -z "$VITE_CHAT_API_URL" ]; then
             echo 'Set repository variable VITE_CHAT_API_URL before deploying.'
