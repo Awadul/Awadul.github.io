@@ -46,10 +46,30 @@ replies; it never accepts visitor-supplied assistant roles or system instruction
 
 ## AI chat and frontend
 
-Set `OPENAI_API_KEY` (or `CHAT_OPENAI_API_KEY`) in `backend/.env` or the server's environment.
-Use a file named `.env`, not `,env`. Restart the backend after changing settings.
-The default model is `gpt-4.1-mini`, configurable with `CHAT_OPENAI_MODEL`.
-Never expose the key in a frontend variable.
+The assistant runs on **Groq** through its OpenAI-compatible API. There is one SDK (`openai`)
+pointed at a different base URL, so switching providers is configuration, not a code change:
+
+```dotenv
+OPENAI_API_KEY=gsk_...                                # Groq key; CHAT_OPENAI_API_KEY also works
+CHAT_OPENAI_BASE_URL=https://api.groq.com/openai/v1
+CHAT_OPENAI_MODEL=openai/gpt-oss-120b
+```
+
+Set these in `backend/.env` or the server's environment. Use a file named `.env`, not
+`,env`. Restart the backend after changing settings. Never expose the key in a frontend
+variable.
+
+`CHAT_OPENAI_BASE_URL` is optional: leave it empty and the same code talks to OpenAI
+directly (default model `gpt-4.1-mini`). `app/ai.py` uses `chat.completions` rather than
+the Responses API because Groq implements the former only, and passes the portfolio
+instructions plus `app/knowledge.md` as a single system message. When the model name
+contains `gpt-oss`, `reasoning_effort="low"` is sent so reasoning tokens do not consume
+the reply budget. Use a model the account can actually serve — on this Groq account
+(2026-12-06) they are `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`
+and `allam-2-7b`; `GET https://api.groq.com/openai/v1/models` lists them for a key.
+
+`GET /api/assistant` only checks that a non-empty key is configured; it does not verify
+the key. A revoked or mistyped key surfaces as `502` on generation.
 
 The portfolio's floating chat widget connects to `http://127.0.0.1:8000` in development.
 For deployment set `VITE_CHAT_API_URL` to the HTTPS backend URL **before building**.
@@ -63,7 +83,8 @@ or availability is working). `POST /api/chats/{id}/turns` accepts:
 {"content":"Can you build a CRM?", "request_id":"e528a562-46fd-46e4-8051-082c88768c08"}
 ```
 
-It saves the user message, calls OpenAI, saves the assistant response, and returns both.
+It saves the user message, calls the configured provider, saves the assistant response,
+and returns both.
 Reuse the **same request ID and content** to retry a failed/ambiguous request. Completed
 requests replay their saved result without calling the provider. Failed generation keeps
 the user message without fabricating a reply. A short SQLite claim transaction prevents
@@ -71,8 +92,10 @@ overlapping generation in a conversation; it ends before the network call. A cla
 be retried after 90 seconds if the process crashes. Provider timeout is 45 seconds.
 
 The provider receives the latest 20 messages, bounded to 24,000 characters, and the
-approved `app/knowledge.md`. Responses use `store=False`; this is not a guarantee of
-zero provider retention. Chats are stored locally in SQLite. The widget
+approved `app/knowledge.md`. Chat-completions requests carry no `store` flag and Groq
+exposes no OpenAI-style storage control; treat that as unknown retention, not as zero.
+The project-brief summarizer (`POST /api/chats/{id}/summary`) uses the same client and
+model. Chats are stored locally in SQLite. The widget
 shows text safely, restores history after reload in the same tab, and supports new
 chats, deletion, and retry. Closing the tab loses its sessionStorage token.
 

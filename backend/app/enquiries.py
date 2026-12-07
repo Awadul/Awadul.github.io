@@ -1,6 +1,7 @@
 """Brief caching and a durable, retryable email outbox. No credentials in responses."""
 from datetime import timedelta, UTC
 from email.message import EmailMessage
+import logging
 import smtplib
 import ssl
 
@@ -10,6 +11,8 @@ from sqlmodel import Session, select
 
 from .ai import GenerationError
 from .models import Chat, ChatSummary, ChatDigest, Enquiry, Message, SummaryAttempt, utcnow
+
+logger = logging.getLogger(__name__)
 
 
 def summarize_chat(chat, db, assistant):
@@ -94,8 +97,20 @@ def deliver_enquiry(engine, settings, enquiry_id):
                 smtp.login(settings.smtp_username, smtp_secret(settings))
                 smtp.send_message(message)
             enquiry.notification_status = "sent"
-        except (smtplib.SMTPException, OSError, ValueError):
+        except (smtplib.SMTPException, OSError, ValueError) as failure:
             enquiry.notification_status = "failed"
+            # Surface the cause in the journal; the Inbox shows the status and attempt count.
+            # Only the exception type and SMTP reply are logged - never the credentials or message body.
+            code = getattr(failure, "smtp_code", None)
+            reply = getattr(failure, "smtp_error", None)
+            logger.warning(
+                "Notification for enquiry %s failed on attempt %s: %s%s%s",
+                enquiry.id,
+                enquiry.notification_attempts + 1,
+                type(failure).__name__,
+                f" smtp_code={code}" if code is not None else "",
+                f" smtp_error={reply!r}" if reply else "",
+            )
         enquiry.notification_attempts += 1
         enquiry.notification_updated_at = utcnow()
         db.add(enquiry)
@@ -161,7 +176,18 @@ def process_idle_chat(engine, settings, assistant):
                     smtp.login(settings.smtp_username, smtp_secret(settings))
                     smtp.send_message(message)
                 digest.status = "sent"
-            except (smtplib.SMTPException, OSError, ValueError):
+            except (smtplib.SMTPException, OSError, ValueError) as failure:
                 digest.status = "failed"
+                # Same visibility as deliver_enquiry: cause in the journal, never the credentials.
+                code = getattr(failure, "smtp_code", None)
+                reply = getattr(failure, "smtp_error", None)
+                logger.warning(
+                    "Digest for conversation %s failed on last message %s: %s%s%s",
+                    chat.id,
+                    last.id,
+                    type(failure).__name__,
+                    f" smtp_code={code}" if code is not None else "",
+                    f" smtp_error={reply!r}" if reply else "",
+                )
             digest.updated_at = utcnow(); db.add(digest); db.commit()
             return

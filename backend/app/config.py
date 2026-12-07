@@ -15,7 +15,8 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
     session_days: int = Field(default=30, ge=1, le=365)
     openai_api_key: SecretStr | None = Field(default=None, validation_alias=AliasChoices("CHAT_OPENAI_API_KEY", "OPENAI_API_KEY", "openai_api_key"))
-    openai_model: str = "gpt-4.1-mini"
+    openai_base_url: str = ""
+    openai_model: str = "openai/gpt-oss-120b"
     ai_turns_per_hour: int = Field(default=30, ge=1, le=1000)
     ai_max_output_tokens: int = Field(default=600, ge=100, le=2000)
     admin_token: SecretStr | None = None

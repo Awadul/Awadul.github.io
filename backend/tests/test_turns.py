@@ -113,17 +113,23 @@ def test_provider_request_is_grounded_and_not_stored(monkeypatch, settings):
     from types import SimpleNamespace
     from app.ai import PortfolioAssistant
 
+    def reply(text):
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))])
+
     captured = {}
     def create(**kwargs):
         captured.update(kwargs)
-        return SimpleNamespace(output_text="A concise reply.")
-    monkeypatch.setattr("app.ai.OpenAI", lambda **kwargs: SimpleNamespace(responses=SimpleNamespace(create=create), close=lambda: None))
+        return reply("A concise reply.")
+    monkeypatch.setattr("app.ai.OpenAI", lambda **kwargs: SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create)), close=lambda: None))
     from pydantic import SecretStr
     settings.openai_api_key = SecretStr("test-key")
     assistant = PortfolioAssistant(settings)
     assert assistant.generate([{"role": "user", "content": "Hello"}]) == "A concise reply."
-    assert captured["store"] is False
-    assert "MyNext9to5" in captured["instructions"]
-    assert captured["max_output_tokens"] == 600
-    assistant.client.responses.create = lambda **kwargs: SimpleNamespace(output_text="Contact awaisabdullahm79@gmail.com")
+    assert captured["messages"][0]["role"] == "system"
+    assert captured["messages"][1] == {"role": "user", "content": "Hello"}
+    assert "MyNext9to5" in captured["messages"][0]["content"]
+    assert captured["max_completion_tokens"] == 600
+    assert "store" not in captured
+    assistant.client.chat.completions.create = lambda **kwargs: reply("Contact awaisabdullahm79@gmail.com")
     assert assistant.generate([{"role": "user", "content": "How can I contact you?"}]) == "Contact awaisabdullahm@gmail.com"
